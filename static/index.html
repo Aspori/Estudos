@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roadmap: Engenheiro de IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#e2e0d8;--ac:#2f6fed;--ok:#1f9d55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161618;--card:#202024;--tx:#ececea;--mut:#9a9a94;--bd:#33333a;--ac:#6a9bff;--ok:#43c47a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161618;--card:#202024;--tx:#ececea;--mut:#9a9a94;--bd:#33333a;--ac:#6a9bff;--ok:#43c47a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.bar{height:12px;background:var(--bd);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.top{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:.9rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px}
+button:hover{border-color:var(--ac)}
+.mod{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.mh{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;user-select:none}
+.mh h2{font-size:1.05rem;margin:0;flex:1}
+.pct{font-size:.85rem;color:var(--mut);white-space:nowrap}
+.mod .bar{height:5px;border-radius:0}
+.mb{padding:4px 16px 14px;display:none}
+.mod.open .mb{display:block}
+.mod.done .pct{color:var(--ok);font-weight:600}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:14px 0 4px}
+label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+label input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--ok)}
+label.c span{text-decoration:line-through;color:var(--mut)}
+label .x{margin-left:0;border:0;background:none;color:var(--mut);padding:0 6px}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-width:0;font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.hint{display:none;color:var(--mut);margin:8px 0 0;font-size:.9rem}
+.tm{margin-left:auto;flex:none;font-size:.75rem;color:var(--mut);border:1px solid var(--bd);border-radius:99px;padding:1px 8px;white-space:nowrap;align-self:center}
+.tm.g{color:var(--ac);border-color:var(--ac)}
+.hrs{color:var(--ok);font-weight:700}
+.log{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.log input{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);min-width:0}
+#lh{flex:1;min-width:130px}
+.le{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:.85rem;margin-top:4px}
+.le .x{border:0;background:none;color:var(--mut);padding:0 4px}
+</style>
+</head>
+<body>
+<main>
+<h1>🧠 Roadmap: Engenheiro de IA</h1>
+<p class="sub">Marque cada tópico quando terminar de estudar. Seu progresso é salvo no banco de dados do servidor. <b id="st"></b><br>Tempo estimado por tópico: pequeno ≈ 2–5h, médio ≈ 1 semana, grande ≈ 3–4 semanas (contando uns 10h de estudo por semana).</p>
+<div class="top">
+  <div class="bar"><i id="tb"></i></div>
+  <div class="row"><b id="tp">0%</b><span id="tc"></span>
+    <span><button id="hid">Ocultar concluídos</button> <button id="rst">Zerar progresso</button></span></div>
+  <p class="hint" id="cf">Zerar tudo? <button id="yes">Sim, zerar</button> <button id="no">Cancelar</button></p>
+  <div class="log"><input id="lh" type="text" inputmode="decimal" placeholder="Horas estudadas (ex.: 1,5)"><input id="ld" type="date"><button id="lb">Registrar horas</button></div>
+  <div class="row" id="ls"></div><div id="ll"></div>
+</div>
+<div id="app"></div>
+</main>
+<script>
+var D=[
+{t:"1. Programação sólida",g:[
+["Python",["Sintaxe, variáveis e tipos","Condicionais e laços","Funções e escopo","Listas, dicionários, sets e tuplas","List comprehensions","Arquivos, JSON e CSV","Tratamento de erros (try/except)","Orientação a objetos (classes, herança)","Módulos, pacotes e ambientes virtuais (venv, pip)","Testes com pytest"]],
+["Ferramentas",["Terminal Linux (comandos básicos)","Git: commit, branch, merge, pull request","GitHub: repositório, README, issues","Consumir APIs REST com requests","Jupyter Notebook / Google Colab"]],
+["Estruturas de dados e algoritmos",["Arrays, listas ligadas, pilhas e filas","Hash tables","Árvores e grafos","Ordenação e busca","Complexidade (Big O)","Recursão e programação dinâmica"]],
+["Banco de dados e dados",["SQL: SELECT, WHERE, ORDER BY","JOIN (inner, left, right)","GROUP BY e agregações","Subqueries e CTEs","Window functions","Modelagem e normalização","NumPy: arrays e operações vetorizadas","pandas: leitura, limpeza e transformação","Visualização: matplotlib e seaborn"]]]},
+{t:"2. Matemática para IA",g:[
+["Álgebra linear",["Vetores e operações","Produto escalar e norma","Matrizes e multiplicação","Matriz inversa e determinante","Sistemas lineares","Autovalores e autovetores","SVD e decomposições","Espaços vetoriais e projeções"]],
+["Cálculo",["Limites e derivadas","Regra da cadeia","Derivadas parciais e gradiente","Integrais (noções)","Otimização: máximos e mínimos","Gradiente descendente na prática"]],
+["Probabilidade",["Eventos e probabilidade condicional","Teorema de Bayes","Variáveis aleatórias","Esperança e variância","Distribuições (normal, binomial, Poisson)","Lei dos grandes números e TCL","Máxima verossimilhança"]],
+["Estatística",["Estatística descritiva","Amostragem e viés","Intervalos de confiança","Testes de hipótese e p-valor","Correlação vs. causalidade","Regressão linear (visão estatística)","Teoria da informação: entropia e cross-entropy"]]]},
+{t:"3. Machine Learning clássico",g:[
+["Fundamentos",["Aprendizado supervisionado vs. não supervisionado","Treino, validação e teste","Overfitting e underfitting","Trade-off viés-variância","Validação cruzada","Regularização (L1 e L2)"]],
+["Algoritmos",["Regressão linear","Regressão logística","KNN","Árvores de decisão","Random Forest","Gradient Boosting (XGBoost / LightGBM)","SVM","Naive Bayes","K-Means e clustering","PCA e redução de dimensionalidade"]],
+["Prática",["Métricas: acurácia, precisão, recall, F1","Curva ROC e AUC","Métricas de regressão (MAE, RMSE, R²)","Dados desbalanceados","Feature engineering e tratamento de nulos","scikit-learn: pipelines e GridSearch","Competição ou dataset no Kaggle"]]]},
+{t:"4. Deep Learning",g:[
+["Fundamentos",["Perceptron e neurônio artificial","Redes multicamadas (MLP)","Funções de ativação","Funções de perda","Backpropagation à mão","Otimizadores (SGD, Adam)","Dropout, batch norm e early stopping","Inicialização de pesos e learning rate"]],
+["PyTorch",["Tensores","Autograd","nn.Module e camadas","Dataset e DataLoader","Loop de treino e validação","Salvar e carregar modelos","Treinar na GPU"]],
+["Arquiteturas",["CNN: convolução e pooling","Classificação de imagens","Transfer learning","RNN e LSTM","Mecanismo de atenção","Transformers (arquitetura completa)","Implementar um mini-GPT do zero","Autoencoders e modelos generativos (noções)"]]]},
+{t:"5. TCC de Ciência da Computação (em IA)",g:[
+["Início: escolha e planejamento",["Entender as regras e prazos do TCC na faculdade","Escolher um orientador","Escolher o tema (um problema real + IA)","Definir pergunta de pesquisa e objetivos","Montar cronograma até a entrega"]],
+["Ideias de tema (escolha uma)",["Ideia: ML em dados reais (saúde, finanças, educação)","Ideia: RAG sobre documentos de um domínio (leis, manuais)","Ideia: visão computacional aplicada (ex.: detectar defeitos)","Ideia: comparar LLMs ou embeddings em tarefa em português","Ideia: agente de IA que automatiza um processo"]],
+["Base teórica",["Revisão bibliográfica (Google Scholar, IEEE, ACM, SciELO)","Organizar referências no Zotero","Ler e fichar 10 a 15 artigos principais","Mapear trabalhos relacionados e achar a lacuna","Escrever o referencial teórico"]],
+["Desenvolvimento",["Escrever a proposta do TCC","Definir metodologia e base de dados","Coletar e preparar os dados do TCC","Implementar um baseline simples","Implementar a solução principal","Rodar experimentos e comparar com o baseline","Avaliar resultados: métricas e análise de erros","Deixar o código reproduzível no GitHub"]],
+["Escrita e entrega",["Configurar LaTeX/Overleaf ou modelo ABNT","Escrever a introdução","Escrever a metodologia","Escrever resultados e discussão","Escrever conclusão e trabalhos futuros","Rodadas de revisão com o orientador","Revisão final de ABNT e ortografia","Entregar o texto final"]],
+["Defesa",["Montar os slides da apresentação","Ensaiar a apresentação (com tempo)","Preparar respostas para perguntas da banca","Defesa do TCC","Fazer os ajustes pós-banca","Transformar o TCC em artigo curto (opcional)"]]]},
+{t:"6. LLMs e IA aplicada",g:[
+["Como LLMs funcionam",["Tokens e tokenização","Janela de contexto","Pré-treino, fine-tuning e RLHF (noções)","Temperatura e parâmetros de geração","Limitações: alucinação e viés"]],
+["Construindo com LLMs",["Prompt engineering","Chamar APIs de LLM","Saídas estruturadas (JSON)","Function calling / tool use","Embeddings","Bancos vetoriais (FAISS, Chroma, pgvector)","RAG: chunking, busca e geração","Agentes e fluxos com várias etapas","MCP e integração com ferramentas","Hugging Face: modelos e datasets","Fine-tuning com LoRA"]],
+["Qualidade e segurança",["Avaliação de respostas (evals)","Guardrails e prompt injection","Custo e latência","Privacidade e dados sensíveis"]]]},
+{t:"7. Engenharia e MLOps",g:[
+["Colocando em produção",["Docker","API com FastAPI","Banco de dados em produção (PostgreSQL)","Nuvem: AWS, GCP ou Azure (básico)","CI/CD com GitHub Actions","Deploy de um modelo online"]],
+["MLOps",["Versionamento de dados e modelos (DVC)","Rastreamento de experimentos (MLflow / W&B)","Pipelines de dados (Airflow)","Monitoramento e drift de dados","Logs e observabilidade","Filas e processamento assíncrono"]]]},
+{t:"8. Projetos de portfólio",g:[
+["Projetos (cada um no GitHub com README)",["Projeto de análise de dados com SQL + Python","Modelo de ML clássico com dataset real","Classificador de imagens com PyTorch","Chatbot com RAG sobre documentos próprios","Agente de IA que usa ferramentas","API de IA em produção com Docker","Participar de uma competição no Kaggle","Postar os projetos no LinkedIn e portfólio"]]]},
+{t:"9. Pesquisa e mestrado (opcional)",g:[
+["Caminho acadêmico",["Ler papers (começar por Attention Is All You Need)","Fazer resumo de 5 papers","Escolher linha de pesquisa","Estudar os editais e provas dos programas","Iniciação científica ou projeto com professor","Escrever um artigo ou relatório técnico"]]]}
+];
+var TP="Sintaxe, variáveis e tipos|Condicionais e laços|Funções e escopo|Listas, dicionários, sets e tuplas|List comprehensions|Arquivos, JSON e CSV|Tratamento de erros (try/except)|Terminal Linux (comandos básicos)|Git: commit, branch, merge, pull request|GitHub: repositório, README, issues|Consumir APIs REST com requests|Jupyter Notebook / Google Colab|Hash tables|Complexidade (Big O)|SQL: SELECT, WHERE, ORDER BY|JOIN (inner, left, right)|GROUP BY e agregações|Vetores e operações|Produto escalar e norma|Limites e derivadas|Regra da cadeia|Integrais (noções)|Eventos e probabilidade condicional|Teorema de Bayes|Variáveis aleatórias|Esperança e variância|Lei dos grandes números e TCL|Estatística descritiva|Amostragem e viés|Intervalos de confiança|Correlação vs. causalidade|Aprendizado supervisionado vs. não supervisionado|Treino, validação e teste|Overfitting e underfitting|Trade-off viés-variância|Validação cruzada|Regularização (L1 e L2)|KNN|Naive Bayes|Métricas: acurácia, precisão, recall, F1|Curva ROC e AUC|Métricas de regressão (MAE, RMSE, R²)|Perceptron e neurônio artificial|Funções de ativação|Funções de perda|Tensores|Autograd|Salvar e carregar modelos|Treinar na GPU|Tokens e tokenização|Janela de contexto|Pré-treino, fine-tuning e RLHF (noções)|Temperatura e parâmetros de geração|Limitações: alucinação e viés|Prompt engineering|Chamar APIs de LLM|Saídas estruturadas (JSON)|Function calling / tool use|Custo e latência|Privacidade e dados sensíveis|Postar os projetos no LinkedIn e portfólio|Escolher linha de pesquisa|Estudar os editais e provas dos programas|Entender as regras e prazos do TCC na faculdade|Escolher um orientador|Escolher o tema (um problema real + IA)|Definir pergunta de pesquisa e objetivos|Montar cronograma até a entrega|Organizar referências no Zotero|Entregar o texto final|Defesa do TCC".split("|");
+var TG="Recursão e programação dinâmica|Backpropagation à mão|Transformers (arquitetura completa)|Implementar um mini-GPT do zero|RAG: chunking, busca e geração|Agentes e fluxos com várias etapas|Fine-tuning com LoRA|Nuvem: AWS, GCP ou Azure (básico)|Deploy de um modelo online|Pipelines de dados (Airflow)|Autoencoders e modelos generativos (noções)|Competição ou dataset no Kaggle|Participar de uma competição no Kaggle|Projeto de análise de dados com SQL + Python|Modelo de ML clássico com dataset real|Classificador de imagens com PyTorch|Chatbot com RAG sobre documentos próprios|Agente de IA que usa ferramentas|API de IA em produção com Docker|Escrever um artigo ou relatório técnico|Iniciação científica ou projeto com professor|Fazer resumo de 5 papers|Revisão bibliográfica (Google Scholar, IEEE, ACM, SciELO)|Escrever o referencial teórico|Coletar e preparar os dados do TCC|Implementar a solução principal|Rodar experimentos e comparar com o baseline|Escrever resultados e discussão".split("|");
+function sz(t){return TP.indexOf(t)>=0?0:TG.indexOf(t)>=0?2:1}
+function tm(t,cust){if(cust)return"";var s=sz(t);return'<em class="tm'+(s==2?' g':'')+'" style="font-style:normal">⏱ '+['2–5h','~1 semana','3–4 semanas'][s]+'</em>'}
+function doneH(){var h=0;S.log.forEach(function(e){h+=e.h});return Math.round(h*100)/100}
+function fd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function today(){return fd(new Date())}
+function fh(x){return String(Math.round(x*100)/100).replace(".",",")}
+function renderLog(){var t=today(),c=new Date();c.setDate(c.getDate()-6);var cut=fd(c),td=0,wk=0;
+S.log.forEach(function(e){if(e.d==t)td+=e.h;if(e.d>=cut&&e.d<=t)wk+=e.h});
+document.getElementById("ls").innerHTML="<span>hoje: "+fh(td)+"h · últimos 7 dias: "+fh(wk)+"h</span>";
+var L=S.log.map(function(e,i){return{e:e,i:i}}).sort(function(a,b){return a.e.d<b.e.d?1:a.e.d>b.e.d?-1:b.i-a.i}).slice(0,5);
+document.getElementById("ll").innerHTML=L.map(function(o){return'<div class="le">'+o.e.d.split("-").reverse().join("/")+" · "+fh(o.e.h)+'h <button class="x" data-dl="'+o.i+'" title="Remover">✕</button></div>'}).join("")}
+function remH(){var h=0;D.forEach(function(mod,m){mod.g.forEach(function(g){g[1].forEach(function(t){if(!S.done[t])h+=[4,12,35][sz(t)]})})});return h}
+var KEY="roadmap-ia-v1",S={done:{},custom:{},open:{},hide:false,log:[]};
+var ready=false,pend=null;
+function setSt(m){var e=document.getElementById("st");if(e)e.textContent=m}
+function save(){if(!ready)return;clearTimeout(pend);pend=setTimeout(function(){fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(S),keepalive:true}).then(function(r){setSt(r.ok?"\u2713 salvo":"\u26a0 erro ao salvar")}).catch(function(){setSt("\u26a0 sem conex\u00e3o")})},300)}
+function load(){return fetch("/api/state").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){S=Object.assign(S,d);S.v2=1;ready=true}).catch(function(){setSt("\u26a0 n\u00e3o consegui carregar os dados")})}
+if(!S.v2){["custom","open"].forEach(function(k){var o={};Object.keys(S[k]).forEach(function(i){o[+i>=4?+i+1:+i]=S[k][i]});S[k]=o});S.v2=1;save()}
+function items(m){var a=[];D[m].g.forEach(function(g,gi){g[1].forEach(function(t){a.push(t)})});(S.custom[m]||[]).forEach(function(t){a.push(t)});return a}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lab(m,t,cust){var c=S.done[t];if(c&&S.hide)return"";return'<label class="'+(c?"c":"")+'"><input type="checkbox" data-t="'+esc(t)+'"'+(c?" checked":"")+'><span>'+esc(t)+'</span>'+tm(t,cust)+(cust?'<button class="x" data-del="'+m+'" data-t="'+esc(t)+'" title="Remover">✕</button>':"")+'</label>'}
+function render(){
+var tot=0,dn=0,h="";
+D.forEach(function(mod,m){
+var a=items(m),d=a.filter(function(t){return S.done[t]}).length;tot+=a.length;dn+=d;
+var p=a.length?Math.round(d/a.length*100):0;
+h+='<section class="mod'+(S.open[m]?" open":"")+(p==100?" done":"")+'"><div class="mh" data-m="'+m+'"><h2>'+esc(mod.t)+'</h2><span class="pct">'+d+'/'+a.length+' · '+p+'%</span></div><div class="bar"><i style="width:'+p+'%"></i></div><div class="mb">';
+mod.g.forEach(function(g){var l=g[1].map(function(t){return lab(m,t,false)}).join("");if(l)h+="<h3>"+esc(g[0])+"</h3>"+l});
+var cu=(S.custom[m]||[]).map(function(t){return lab(m,t,true)}).join("");
+if(cu)h+="<h3>Meus tópicos</h3>"+cu;
+h+='<div class="add"><input placeholder="Adicionar tópico neste módulo" data-in="'+m+'"><button data-add="'+m+'">Adicionar</button></div></div></section>'});
+document.getElementById("app").innerHTML=h;
+var P=tot?Math.round(dn/tot*100):0;
+document.getElementById("tb").style.width=P+"%";
+document.getElementById("tp").textContent=P+"% concluído";
+var rh=remH(),dh=doneH();renderLog();document.getElementById("tc").innerHTML=dn+" de "+tot+" tópicos · <span class=\"hrs\">⏱ "+dh+"h estudadas</span> · faltam ~"+rh+"h (~"+Math.round(rh/10)+" semanas)";
+document.getElementById("hid").textContent=S.hide?"Mostrar concluídos":"Ocultar concluídos";
+}
+function addItem(m){var i=document.querySelector('[data-in="'+m+'"]'),v=i.value.trim();if(!v)return;(S.custom[m]=S.custom[m]||[]).push(v);S.open[m]=true;save();render()}
+document.addEventListener("click",function(e){
+var t=e.target;
+if(t.dataset.del!==undefined){var m=t.dataset.del;S.custom[m]=(S.custom[m]||[]).filter(function(x){return x!==t.dataset.t});delete S.done[t.dataset.t];save();render();e.preventDefault();return}
+if(t.dataset.add!==undefined){addItem(t.dataset.add);return}
+var mh=t.closest&&t.closest(".mh");if(mh){var m=mh.dataset.m;S.open[m]=!S.open[m];save();render();return}
+if(t.id=="lb"){var v=parseFloat(document.getElementById("lh").value.replace(",","."));var dd=document.getElementById("ld").value||today();if(v>0&&v<=24){S.log.push({d:dd,h:v});save();document.getElementById("lh").value="";render()}return}
+if(t.dataset.dl!==undefined){S.log.splice(+t.dataset.dl,1);save();render();return}
+if(t.id=="hid"){S.hide=!S.hide;save();render()}
+if(t.id=="rst")document.getElementById("cf").style.display="block";
+if(t.id=="no")document.getElementById("cf").style.display="none";
+if(t.id=="yes"){S.done={};save();document.getElementById("cf").style.display="none";render()}
+});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.t&&t.type=="checkbox"){if(t.checked)S.done[t.dataset.t]=true;else delete S.done[t.dataset.t];save();render()}});
+document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.dataset.in!==undefined)addItem(e.target.dataset.in)});
+document.getElementById("ld").value=today();document.getElementById("lh").addEventListener("keydown",function(e){if(e.key=="Enter")document.getElementById("lb").click()});
+load().then(render);
+</script>
+</body>
+</html>
